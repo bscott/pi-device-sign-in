@@ -1,15 +1,27 @@
-# Home Screen sign-in
+# Pi Roam Home Screen sign-in
 
-A signed-out standalone Pi Roam web app can open a one-time device link without sending the user back to Safari. Ordinary tabs and signed-in screens are unchanged. No core edits or new server endpoints.
+On iPhone, Pi Roam can open from your Home Screen signed out even when you’re signed in to Safari. This plugin adds a field where you can paste a one-time sign-in link. The web app remembers your session the next time you open it.
 
-1. Open this Pi's HTTPS address in Safari (iOS 26.2 or newer). Share → Add to Home Screen → Open as Web App **on**. Open the icon once while online.
-2. In Safari, signed in at the same address, open **Your settings → Sign-ins and security → Sign in another device**. Tap **Copy**, then **close the sign-in dialog before switching apps**. Do not open or share the link.
-3. In the Home Screen app, touch and hold the input field, choose **Paste**, then tap **Sign in**. You can also use **Paste sign-in link** and allow clipboard access when prompted.
+## Install the plugin
 
-The link works once, for ten minutes. Generating another link invalidates the previous one. If Pi rejects it, choose **Make a new link** in Safari, copy it, close the dialog, and paste manually.
+On the computer running Pi Roam, run these commands once:
 
-The page reads the clipboard only on request. It accepts only same-origin `/_pi-roam/sign-in/link/` device links, not owner links, invites or Radius relays. The form submits the fragment directly to Pi Roam’s same-origin device endpoint, saves the returned session under Pi’s SIGN_IN_STORAGE key as the native sign-in page does, and opens `/`. No token goes in the Home Screen shortcut. To remove the form, turn off **Home Screen sign-in** in Plugins and reopen the app.
+```sh
+gh repo clone bscott/pi-device-sign-in
+cd pi-device-sign-in
+npm ci --ignore-scripts
+pi-roam plugin install "$PWD"
+```
 
-## Development
+Keep the folder in place. Pi Roam loads the plugin from there.
 
-Run `npm ci --ignore-scripts`, `npm run check`, and `npm test` (Chromium on PATH or set CHROMIUM_BIN). Install this folder with `pi-roam plugin install "$PWD"`. The script uses PageHeadScripts and the signed-out screen's heading; recheck after Pi Roam changes its signed-out markup.
+## Sign in on your iPhone
+
+1. Open Pi Roam in Safari and sign in. Tap **Share → Add to Home Screen**, turn on **Open as Web App**, and tap **Add**. Skip this step if you already have the web app.
+2. In Safari, open **Your settings → Sign-ins and security → Sign in another device**.
+3. Tap **Copy**, then **close the sign-in dialog before leaving Safari**. Don’t open or share the link.
+4. Launch Pi Roam from your Home Screen. Touch and hold the sign-in field, choose **Paste**, then tap **Sign in**.
+
+## If the link is rejected
+
+Each link works once and expires after 10 minutes. Making a new link invalidates the previous one. Make sure Safari and the Home Screen app use the same Pi Roam address, then tap **Make a new link** in Safari and repeat steps 3 and 4.
