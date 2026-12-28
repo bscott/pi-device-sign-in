@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "bscott.homescreen",
+	"version": "0.1.0",
+	"title": "Home Screen sign-in",
+	"description": "Paste a one-time Pi Roam device link on the signed-out screen of a standalone web app.",
+	"requires": ["pi.sign-in"]
+}
