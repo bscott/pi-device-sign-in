@@ -25,3 +25,7 @@ Keep the folder in place. Pi Roam loads the plugin from there.
 ## If the link is rejected
 
 Each link works once and expires after 10 minutes. Making a new link invalidates the previous one. Make sure Safari and the Home Screen app use the same Pi Roam address, then tap **Make a new link** in Safari and repeat steps 3 and 4.
+
+## License
+
+[MIT](LICENSE) © 2026 Brian Scott.

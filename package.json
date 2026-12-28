@@ -22,5 +22,5 @@
 		"format": "biome check --write .",
 		"test": "node --test test/*.test.ts"
 	},
-	"license": "UNLICENSED"
+	"license": "MIT"
 }
